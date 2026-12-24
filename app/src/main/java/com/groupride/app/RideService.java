@@ -437,6 +437,7 @@ public class RideService extends Service implements RideLink.Listener, LocationL
         q.t = o.optLong("t");
         q.from = mine ? myId : "regroup";
         q.mine = mine;
+        q.unread = !mine;
         q.name = mine ? "You" : o.optString("by", "Rider");
         if (o.optBoolean("on")) {
             boolean rename = wasOn && o.optString("name").length() > 0 && !o.optString("name").equals(oldName)
@@ -507,7 +508,7 @@ public class RideService extends Service implements RideLink.Listener, LocationL
     static final class QuickMsg {
         String from, name, key, text;
         long t;
-        boolean mine, queued;
+        boolean mine, queued, unread;
     }
 
     final ArrayList<QuickMsg> messages = new ArrayList<>();
@@ -547,6 +548,7 @@ public class RideService extends Service implements RideLink.Listener, LocationL
         q.key = o.optString("k", "msg");
         q.text = o.optString("x", "");
         q.t = t;
+        q.unread = true;
         addMessage(q);
         if (alerts != null) alerts.sayAlways(q.name + " says: " + q.text);
         notifyMessage(q);
@@ -580,7 +582,7 @@ public class RideService extends Service implements RideLink.Listener, LocationL
                 NotificationChannel ch = new NotificationChannel(MSG_CHANNEL, "Messages from riders", NotificationManager.IMPORTANCE_HIGH);
                 nm.createNotificationChannel(ch);
             }
-            PendingIntent open = PendingIntent.getActivity(this, 2, new Intent(this, MainActivity.class),
+            PendingIntent open = PendingIntent.getActivity(this, 2, new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "messages"),
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Notification n = new Notification.Builder(this, MSG_CHANNEL)
                     .setSmallIcon(iconFor(q.key))
@@ -741,6 +743,7 @@ public class RideService extends Service implements RideLink.Listener, LocationL
     boolean isConnected() { return connected; }
     String linkDetail() { return linkDetail; }
     String code() { return code; }
+    String routeStatus() { return routeStatus; }
     Rider me() { return me; }
     boolean hasFreshGps() { return me != null && me.fixAge(System.currentTimeMillis()) < 15_000; }
 

@@ -11,3 +11,6 @@ local.properties
 *.iml
 .DS_Store
 captures/
+
+# One worktree per change (see CLAUDE.md)
+.claude/worktrees/

@@ -23,6 +23,7 @@ final class Ui {
     static final int FG = 0xFFF8FAFC;         // primary text
     static final int FG_MUTED = 0xFF94A3B8;   // secondary text (~7:1 on CARD)
     static final int PRIMARY = 0xFF2563EB;    // white text on it: 5.2:1
+    static final int LINK = 0xFF60A5FA;       // selected tab, text links (~7:1 on CARD)
     static final int AHEAD = 0xFF4ADE80;
     static final int BEHIND = 0xFFFBBF24;
     static final int ALERT = 0xFFF87171;

@@ -14,6 +14,7 @@ import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.CustomZoomButtonsController;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.Projection;
+import org.osmdroid.views.overlay.CopyrightOverlay;
 import org.osmdroid.views.overlay.Overlay;
 
 import java.io.File;
@@ -60,6 +61,7 @@ final class RidersMap {
         view.getController().setZoom(13.0);
         view.getController().setCenter(new GeoPoint(13.0827, 80.2707));
         view.getOverlays().add(new Dots());
+        view.getOverlays().add(new CopyrightOverlay(c)); // OpenStreetMap credit, required by its licence
         view.setOnTouchListener((v, e) -> {
             lastTouch = SystemClock.uptimeMillis();
             // keep a surrounding ScrollView from stealing pan gestures

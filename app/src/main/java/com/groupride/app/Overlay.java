@@ -375,7 +375,10 @@ final class Overlay {
         if (favs.isEmpty()) {
             TextView b = Ui.button(svc, "Favourites", R.drawable.ic_add, Ui.MUTED, Ui.FG_MUTED, 14);
             b.setContentDescription("Add favourite contacts in the app");
-            b.setOnClickListener(v -> { openApp(null); togglePanel(null); });
+            b.setOnClickListener(v -> {
+                openApp(new Intent(svc, MainActivity.class).putExtra(MainActivity.EXTRA_OPEN, "favourites"));
+                togglePanel(null);
+            });
             callPanel.addView(b, cell());
         }
     }

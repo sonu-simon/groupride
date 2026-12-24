@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="launcher_bg">#FF121619</color>
+    <color name="app_bg">#FF020617</color>
+    <color name="app_card">#FF0E1223</color>
 </resources>
